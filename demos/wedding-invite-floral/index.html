@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floral Wedding Invitation — Demo</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--blush:#f9e8e4;--rose:#c96f7d;--deep:#7c3f4c;--sage:#7d9271;--ink:#4a3238}
+  body{min-height:100dvh;background:#e9d5d0;display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;color:var(--ink);overflow:hidden}
+  .stage{position:relative;width:min(100vw,calc(100dvh * 9 / 16));aspect-ratio:9/16;max-height:100dvh;background:linear-gradient(180deg,#fff8f4 0%,var(--blush) 55%,#f3d9d4 100%);overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 70px rgba(124,63,76,.22)}
+  .stage::before{content:"";position:absolute;inset:16px;border:1px solid rgba(201,111,125,.45);border-radius:18px;pointer-events:none;z-index:3}
+  .bloom{position:absolute;z-index:2;pointer-events:none;opacity:.95}
+  .bloom svg{width:100%;height:100%;display:block}
+  .b-tl{top:-26px;left:-26px;width:190px;height:190px}
+  .b-tr{top:-26px;right:-26px;width:190px;height:190px;transform:scaleX(-1)}
+  .b-bl{bottom:-30px;left:-30px;width:200px;height:200px;transform:scaleY(-1)}
+  .b-br{bottom:-30px;right:-30px;width:200px;height:200px;transform:scale(-1)}
+  #petals{position:absolute;inset:0;z-index:4;pointer-events:none}
+  .petal{position:absolute;top:-36px;border-radius:90% 4px 90% 4px;animation:fall linear infinite}
+  @keyframes fall{0%{transform:translate3d(0,-36px,0) rotate(0deg)}50%{transform:translate3d(calc(var(--sway) * .6),52vh,0) rotate(280deg)}100%{transform:translate3d(var(--sway),110vh,0) rotate(560deg)}}
+  .demo{position:absolute;top:32px;left:50%;transform:translateX(-50%);z-index:7;font-family:Arial,sans-serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--deep);border:1px solid rgba(201,111,125,.55);padding:5px 12px 5px 15px;border-radius:999px;background:rgba(255,255,255,.72);white-space:nowrap}
+  .card{position:relative;z-index:6;text-align:center;padding:10% 12%;width:100%}
+  .rise{opacity:0;transform:translateY(26px) scale(.985);animation:rise 1.15s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:translateY(0) scale(1)}}
+  .d1{animation-delay:.25s}.d2{animation-delay:.7s}.d3{animation-delay:1.2s}.d4{animation-delay:1.7s}.d5{animation-delay:2.15s}.d6{animation-delay:2.6s}
+  .invite{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--rose);line-height:2}
+  .names{margin-top:16px;font-weight:400;font-size:clamp(42px,11.5vw,66px);line-height:1.12;color:var(--deep)}
+  .amp{display:block;font-size:.5em;font-style:italic;color:var(--rose);margin:6px 0}
+  .sprig{display:flex;align-items:center;gap:10px;justify-content:center;margin:22px auto 4px;max-width:240px;color:var(--sage)}
+  .sprig::before,.sprig::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(125,146,113,.7),transparent)}
+  .date{margin-top:14px;font-size:clamp(17px,4.6vw,23px);letter-spacing:.1em;color:var(--ink)}
+  .venue{margin-top:10px;font-size:clamp(14px,3.8vw,18px);font-style:italic;color:#8a5a63;line-height:1.6}
+  .count{display:flex;gap:10px;justify-content:center;margin-top:28px}
+  .box{min-width:62px;padding:11px 6px;border-radius:16px;background:rgba(255,255,255,.68);border:1px solid rgba(201,111,125,.35);backdrop-filter:blur(3px)}
+  .box b{display:block;font-size:clamp(20px,5.5vw,28px);font-weight:400;color:var(--deep);font-variant-numeric:tabular-nums}
+  .box span{font-family:Arial,sans-serif;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--rose)}
+  .rsvp{margin-top:28px;display:inline-block;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#d98a97,var(--rose));padding:13px 30px 13px 34px;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 10px 24px rgba(201,111,125,.35)}
+  .note{margin-top:16px;font-size:13px;font-style:italic;color:#8a5a63}
+  @media (prefers-reduced-motion:reduce){.rise,.petal{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main class="stage" aria-label="Floral wedding invitation demo">
+  <!-- Inline SVG flower clusters: no external images needed -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="cluster">
+        <path d="M10 150 Q40 90 95 55" fill="none" stroke="#7d9271" stroke-width="3" stroke-linecap="round"/>
+        <path d="M22 118 Q2 104 6 84 Q28 88 34 106 Z" fill="#93a985"/>
+        <path d="M48 88 Q30 68 40 50 Q58 62 58 80 Z" fill="#7d9271"/>
+        <path d="M74 66 Q62 44 76 30 Q90 46 84 62 Z" fill="#a7bc97"/>
+        <g>
+          <circle cx="104" cy="44" r="17" fill="#e8a7b2"/><circle cx="88" cy="58" r="15" fill="#f0bcc3"/>
+          <circle cx="118" cy="60" r="15" fill="#f0bcc3"/><circle cx="103" cy="58" r="13" fill="#d98a97"/>
+          <circle cx="103" cy="54" r="6" fill="#f6d8a8"/>
+        </g>
+        <g>
+          <circle cx="52" cy="122" r="13" fill="#f0bcc3"/><circle cx="40" cy="133" r="11" fill="#f7d3d8"/>
+          <circle cx="63" cy="134" r="11" fill="#f7d3d8"/><circle cx="52" cy="132" r="9" fill="#e8a7b2"/>
+          <circle cx="52" cy="129" r="4.5" fill="#f6d8a8"/>
+        </g>
+        <circle cx="132" cy="96" r="7" fill="#d98a97"/><circle cx="24" cy="62" r="6" fill="#e8a7b2"/>
+        <circle cx="146" cy="126" r="5" fill="#e8a7b2"/>
+      </g>
+    </defs>
+  </svg>
+  <div class="bloom b-tl"><svg viewBox="0 0 170 170"><use href="#cluster"/></svg></div>
+  <div class="bloom b-tr"><svg viewBox="0 0 170 170"><use href="#cluster"/></svg></div>
+  <div class="bloom b-bl"><svg viewBox="0 0 170 170"><use href="#cluster"/></svg></div>
+  <div class="bloom b-br"><svg viewBox="0 0 170 170"><use href="#cluster"/></svg></div>
+
+  <div id="petals" aria-hidden="true"></div>
+  <div class="demo">Demo &middot; Sample Invitation</div>
+
+  <section class="card">
+    <p class="invite rise d1">With love &amp; joy<br>we invite you to the wedding of</p>
+    <h1 class="names rise d2"><span id="groom">Aarav</span><span class="amp">&amp;</span><span id="bride">Priya</span></h1>
+    <div class="sprig rise d3">
+      <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M13 15 Q4 12 2 3 Q11 4 13 12 Q15 4 24 3 Q22 12 13 15Z" fill="currentColor"/></svg>
+    </div>
+    <p class="date rise d4" id="dateText">Sunday, 14 February 2027</p>
+    <p class="venue rise d5" id="venue">The Royal Lawns, Jaipur</p>
+    <div class="count rise d6" aria-label="Countdown to the wedding">
+      <div class="box"><b id="cd-d">--</b><span>Days</span></div>
+      <div class="box"><b id="cd-h">--</b><span>Hours</span></div>
+      <div class="box"><b id="cd-m">--</b><span>Mins</span></div>
+      <div class="box"><b id="cd-s">--</b><span>Secs</span></div>
+    </div>
+    <a class="rsvp rise d6" href="#" onclick="return false">RSVP</a>
+    <p class="note rise d6">Blooming with happiness, we await you</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  function clean(value, fallback) {
+    var v = (value || "").trim().slice(0, 60);
+    return v || fallback;
+  }
+  document.getElementById("bride").textContent = clean(params.get("bride"), "Priya");
+  document.getElementById("groom").textContent = clean(params.get("groom"), "Aarav");
+  document.getElementById("venue").textContent = clean(params.get("venue"), "The Royal Lawns, Jaipur");
+
+  var rawDate = clean(params.get("date"), "2027-02-14");
+  var target = new Date(rawDate.length === 10 ? rawDate + "T19:00:00" : rawDate);
+  if (isNaN(target.getTime())) { target = new Date("2027-02-14T19:00:00"); }
+  document.getElementById("dateText").textContent = target.toLocaleDateString("en-IN", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric"
+  });
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function tick() {
+    var diff = Math.max(0, target.getTime() - Date.now());
+    var s = Math.floor(diff / 1000);
+    document.getElementById("cd-d").textContent = Math.floor(s / 86400);
+    document.getElementById("cd-h").textContent = pad(Math.floor(s / 3600) % 24);
+    document.getElementById("cd-m").textContent = pad(Math.floor(s / 60) % 60);
+    document.getElementById("cd-s").textContent = pad(s % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  var colors = ["#e8a7b2", "#f0bcc3", "#d98a97", "#f7d3d8", "#c96f7d"];
+  var wrap = document.getElementById("petals");
+  for (var i = 0; i < 30; i++) {
+    var p = document.createElement("span");
+    var size = 8 + Math.random() * 12;
+    p.className = "petal";
+    p.style.width = size + "px";
+    p.style.height = size * 1.4 + "px";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.background = colors[i % colors.length];
+    p.style.opacity = 0.55 + Math.random() * 0.4;
+    p.style.setProperty("--sway", (Math.random() * 110 - 55) + "px");
+    p.style.animationDuration = 6.5 + Math.random() * 7 + "s";
+    p.style.animationDelay = -Math.random() * 12 + "s";
+    wrap.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>
